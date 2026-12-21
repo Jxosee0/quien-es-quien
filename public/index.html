@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Quién es quién?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="noise"></div>
+<main>
+
+<section id="s-lang" class="screen active">
+  <h1 class="logo">¿QUIÉN ES<br>QUIÉN?</h1>
+  <p data-i="chooseLang">Elige tu idioma</p>
+  <div class="stack">
+    <button class="btn" data-lang="es">ESPAÑOL</button>
+    <button class="btn" data-lang="en">ENGLISH</button>
+    <button class="btn" data-lang="pt">PORTUGUÊS</button>
+    <button class="btn" data-lang="fr">FRANÇAIS</button>
+  </div>
+</section>
+
+<section id="s-name" class="screen">
+  <h2 class="title" data-i="nameTitle"></h2>
+  <input id="name-in" class="input" maxlength="12" autocomplete="off" data-ip="namePh">
+  <button id="name-ok" class="btn pink" data-i="cont"></button>
+</section>
+
+<section id="s-mode" class="screen">
+  <h2 class="title" data-i="modeTitle"></h2>
+  <div class="tvs">
+    <div class="tv pink" id="tv-online" role="button" tabindex="0">
+      <i class="ant a1"></i><i class="ant a2"></i>
+      <div class="body"></div>
+      <div class="glass"><span class="label" data-i="online"></span></div>
+      <div class="side"><i class="knob"></i><i class="knob"></i><i class="grille"></i></div>
+    </div>
+    <div class="tv blue" id="tv-solo" role="button" tabindex="0">
+      <i class="ant a1"></i><i class="ant a2"></i>
+      <div class="body"></div>
+      <div class="glass"><span class="label" data-i="solo"></span></div>
+      <div class="side"><i class="knob"></i><i class="knob"></i><i class="grille"></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="s-online" class="screen">
+  <h2 class="title" data-i="online"></h2>
+  <div class="stack">
+    <button id="b-create" class="btn pink" data-i="create"></button>
+    <button id="b-joinmenu" class="btn" data-i="joinWith"></button>
+    <button class="btn ghost" data-go="s-mode" data-i="back"></button>
+  </div>
+  <p id="on-err" class="err"></p>
+</section>
+
+<section id="s-join" class="screen">
+  <h2 class="title" data-i="joinWith"></h2>
+  <input id="code-in" class="input code" maxlength="5" autocomplete="off" data-ip="codePh">
+  <button id="b-join" class="btn pink" data-i="join"></button>
+  <p id="join-err" class="err"></p>
+  <button class="btn ghost" data-go="s-online" data-i="back"></button>
+</section>
+
+<section id="s-lobby" class="screen">
+  <p class="small" data-i="roomCode"></p>
+  <div id="l-code" class="bigcode">-----</div>
+  <button id="b-copy" class="btn" data-i="copy"></button>
+  <p id="l-count" class="title sm"></p>
+  <ul id="l-list" class="plist"></ul>
+  <p id="l-msg" class="small"></p>
+  <button id="l-start" class="btn pink" data-i="start"></button>
+  <button class="btn ghost" id="l-leave" data-i="exit"></button>
+</section>
+
+<section id="s-count" class="screen"><div id="count-num" class="count">3</div></section>
+
+<section id="s-roul" class="screen">
+  <h2 class="title sm" data-i="spinning"></h2>
+  <div id="roul" class="roul"></div>
+</section>
+
+<section id="s-game" class="screen">
+  <div class="hud">
+    <div id="g-role" class="role"></div>
+    <div id="g-theme" class="title sm"></div>
+    <div id="g-count" class="small"></div>
+  </div>
+  <div id="board" class="board"></div>
+  <p id="g-hint" class="hint"></p>
+  <div id="log" class="log"></div>
+  <div class="ctl" id="ctl-solo">
+    <select id="q-sel" class="input"></select>
+    <button id="q-ask" class="btn pink" data-i="ask"></button>
+  </div>
+  <div class="ctl" id="ctl-ask">
+    <input id="q-in" class="input" maxlength="120" data-ip="askPh" autocomplete="off">
+    <button id="q-send" class="btn pink" data-i="ask"></button>
+  </div>
+  <div class="ctl" id="ctl-vote">
+    <button id="v-yes" class="btn green" data-i="yes" disabled></button>
+    <button id="v-no" class="btn red" data-i="no" disabled></button>
+    <p id="v-msg" class="small full"></p>
+  </div>
+  <button id="btn-guess" class="btn yel"></button>
+</section>
+
+<section id="s-end" class="screen">
+  <h2 id="e-title" class="logo sm"></h2>
+  <p id="e-was" class="title sm"></p>
+  <p id="e-extra" class="small"></p>
+  <div id="e-scores"></div>
+  <div class="stack">
+    <button id="e-next" class="btn pink"></button>
+    <p id="e-wait" class="small" data-i="waitHost"></p>
+    <button id="e-exit" class="btn ghost" data-i="exit"></button>
+  </div>
+</section>
+
+</main>
+
+<div id="rolecard" class="rolecard" hidden>
+  <div class="card-box">
+    <div class="title" data-i="cardGuesser"></div>
+    <p data-i="cardGuesserTxt"></p>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="data.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
